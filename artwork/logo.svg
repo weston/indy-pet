@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-3 -21 708 252" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>IndyPet</title>
+  <defs>
+    <g id="indy">
+      <path d="M35 56L80 53M57 56L62 156M39 158L85 155"/>
+      <path d="M124 155L121 86L122 113C123 78 180 66 180 111L182 155"/>
+      <path d="M279 48L281 153M279 118C277 65 214 71 218 121C222 170 281 165 279 118Z"/>
+      <path d="M321 85L322 116C323 161 378 154 378 115M379 83L379 148Q379 200 327 188"/>
+    </g>
+    <g id="pet">
+      <path d="M426 156L421 56C513 30 519 129 425 118"/>
+      <path d="M521 122L581 118C582 70 517 71 519 122Q522 169 577 150"/>
+      <path d="M635 59L634 129Q634 161 665 151M610 90L661 87"/>
+    </g>
+    <g id="type"><use href="#indy"/><use href="#pet"/></g>
+    <linearGradient id="pink" x2="0" y2="1">
+      <stop stop-color="#ff9b8a"/><stop offset=".56" stop-color="#ff7973"/><stop offset="1" stop-color="#ff595d"/>
+    </linearGradient>
+    <path id="heart" d="M146 57C131 51 98 34 111 16Q122 5 138 17C156-10 190 15 146 57Z"/>
+    <path id="leaf" d="M532 51Q524 7 576 9Q576 57 532 51Z"/>
+  </defs>
+  <g transform="rotate(-3 350 114)">
+    <use href="#type" stroke="#fffef2" stroke-width="66"/>
+    <use href="#heart" stroke="#fffef2" stroke-width="26"/>
+    <use href="#leaf" stroke="#fffef2" stroke-width="26"/>
+    <use href="#type" stroke="#894227" stroke-width="46" y="5"/>
+    <use href="#type" stroke="#894227" stroke-width="45"/>
+    <use href="#indy" stroke="#ffcd32" stroke-width="30"/>
+    <use href="#pet" stroke="url(#pink)" stroke-width="30"/>
+    <path d="M35 50L59 48M115 84v7M231 99l6-4M315 84v7M422 50l17-2M627 60v6" stroke="#fff6ae" stroke-width="7"/>
+    <use href="#heart" stroke="#924326" stroke-width="8" fill="#ff6f71"/>
+    <path stroke="#ffcdc3" stroke-width="6" d="M121 26l3-3"/>
+    <use href="#leaf" stroke="#6d622c" stroke-width="8" fill="#a5dc4c"/>
+  </g>
+</svg>

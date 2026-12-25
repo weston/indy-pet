@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160">
+  <defs>
+    <radialGradient id="fruit" cx=".35" cy=".18" r=".84">
+      <stop stop-color="#ff9981"/><stop offset=".44" stop-color="#ff5853"/><stop offset=".85" stop-color="#f52f49"/><stop offset="1" stop-color="#d92643"/>
+    </radialGradient>
+    <linearGradient id="leaf" x2=".25" y2="1">
+      <stop stop-color="#c5ef57"/><stop offset=".56" stop-color="#7bce43"/><stop offset="1" stop-color="#43a337"/>
+    </linearGradient>
+    <g id="seed">
+      <ellipse rx="4.6" ry="6.7" cy="-1" fill="#cc203b" opacity=".48"/>
+      <ellipse rx="3.1" ry="5" cy="1" fill="#ffe596"/>
+    </g>
+  </defs>
+  <g transform="rotate(12 90 80)" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#fruit)" stroke="#ab3831" stroke-width="5" d="M90 37C125 22 161 42 153 79C147 110 112 151 90 152C68 154 30 111 26 75C22 44 47 22 90 37Z"/>
+    <path d="M33 77Q33 109 77 141Q48 113 42 73" fill="#ff9986" opacity=".6"/>
+    <path d="M39 67Q43 54 53 51M40 78v1" stroke="#ffdfcb" stroke-width="8"/>
+    <use href="#seed" transform="translate(62 76) rotate(20)"/>
+    <use href="#seed" transform="translate(87 82) rotate(6)"/>
+    <use href="#seed" transform="translate(114 73) rotate(-12)"/>
+    <use href="#seed" transform="translate(135 64) rotate(-21)"/>
+    <use href="#seed" transform="translate(52 96) rotate(-16)"/>
+    <use href="#seed" transform="translate(75 103) rotate(-9)"/>
+    <use href="#seed" transform="translate(101 105) rotate(7)"/>
+    <use href="#seed" transform="translate(127 94) rotate(20)"/>
+    <use href="#seed" transform="translate(89 128)"/>
+    <use href="#seed" transform="translate(112 119) rotate(16)"/>
+    <path d="M47 40Q49 53 75 52Q84 78 99 54Q127 60 130 42" fill="#ba2d2e" opacity=".36"/>
+    <path fill="url(#leaf)" stroke="#427831" stroke-width="4.5" d="M83 34C67 14 49 17 39 30Q47 40 68 40Q56 45 57 56Q72 56 84 46Q85 60 95 64Q104 55 100 43Q117 53 132 47Q129 36 111 32Q126 27 126 16Q106 10 94 28L93 13Q93 4 85 6Q79 6 81 15Z"/>
+    <path d="M51 29Q59 25 68 29M108 24l6-3" fill="none" stroke="#e5ff89" stroke-width="4"/>
+  </g>
+</svg>

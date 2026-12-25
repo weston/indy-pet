@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 515" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="leaves" x2=".25" y2="1">
+      <stop stop-color="#ddf87b"/><stop offset=".53" stop-color="#9ddb55"/><stop offset="1" stop-color="#5fb854"/>
+    </linearGradient>
+    <linearGradient id="trunk" x2="1" y2="0">
+      <stop stop-color="#efbb69"/><stop offset=".63" stop-color="#ce8c50"/><stop offset="1" stop-color="#bb7641"/>
+    </linearGradient>
+    <radialGradient id="red" cx=".25" cy=".2" r=".8">
+      <stop stop-color="#ffa66d"/><stop offset=".56" stop-color="#ff7552"/><stop offset="1" stop-color="#f15445"/>
+    </radialGradient>
+    <g id="apple">
+      <path fill="url(#red)" stroke="#c95033" stroke-width="3.5" d="M0-13C23-24 31 8 12 23Q6 27 0 24Q-10 28-16 17C-30-5-17-24 0-13Z"/>
+      <path d="M1-12Q-1-21 3-28" fill="none" stroke="#775433" stroke-width="4"/>
+      <path d="M1-17Q-9-14-14-27Q0-30 1-17" fill="#559c43" stroke="#498242" stroke-width="2"/>
+      <ellipse rx="4" ry="6" cx="-11" cy="-2" fill="#ffdb9d" transform="rotate(23)"/>
+    </g>
+    <path id="leaf" d="M0 0Q-24 3-26-17Q-5-18 0 0M7 1Q9-18 27-18Q24-1 7 1"/>
+  </defs>
+  <path d="M166 472Q233 437 224 324Q173 296 125 242L147 224Q174 247 222 262L230 165H334Q295 214 298 311Q339 289 366 246L395 252Q367 320 297 356Q294 423 364 468Z" fill="url(#trunk)" stroke="#a86c3d" stroke-width="5"/>
+  <path d="M247 320Q261 400 230 437M272 349Q267 408 288 442" stroke="#b3773c" stroke-width="6" fill="none"/>
+  <path d="M210 277Q143 322 99 261C0 289-8 178 48 149Q33 87 110 65Q130-1 219 27Q287-31 339 34Q416 3 468 68V281Q391 294 358 267Q284 332 210 277Z" fill="url(#leaves)" stroke="#65ae50" stroke-width="5"/>
+  <path d="M19 208C13 139 120 118 140 186Q195 128 225 181Q261 109 344 160Q397 104 455 143V263Q399 289 358 257Q287 324 210 267Q147 311 105 253Q41 271 19 208" fill="#56b954" opacity=".43"/>
+  <path d="M61 146Q38 97 129 74Q117 27 217 37Q285-5 329 37Q267 29 227 73Q155 45 147 114Q102 97 61 146M32 191Q55 144 94 159Q54 165 32 191" fill="#ebfa97" opacity=".8"/>
+  <g fill="#79c443">
+    <use href="#leaf" x="182" y="95"/><use href="#leaf" x="325" y="102"/>
+    <use href="#leaf" x="260" y="148"/>
+  </g>
+  <g fill="#bce857">
+    <use href="#leaf" x="84" y="227"/><use href="#leaf" x="212" y="220"/>
+    <use href="#leaf" x="318" y="248"/><use href="#leaf" x="390" y="218"/>
+  </g>
+  <use href="#apple" x="102" y="155"/>
+  <use href="#apple" transform="translate(263 94) rotate(-12)"/>
+  <use href="#apple" transform="translate(287 217) rotate(11) scale(1.1)"/>
+  <use href="#apple" transform="translate(162 242) rotate(14) scale(.87)"/>
+  <use href="#apple" x="373" y="154"/>
+  <path d="M48 456Q51 404 101 413Q136 344 210 393Q270 384 277 441Q313 364 381 381Q398 313 467 339V491Q239 515 48 456Z" fill="url(#leaves)"/>
+  <path d="M121 452Q115 401 181 411Q206 366 239 429Q306 408 318 444Q358 389 411 421Q426 364 470 378V485Q173 468 121 452" fill="#60be58"/>
+  <use href="#leaf" fill="#b6ed61" x="192" y="437"/>
+  <use href="#leaf" fill="#acf374" x="383" y="459"/>
+</svg>

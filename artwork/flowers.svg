@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 445 170" stroke-linecap="round">
+  <defs>
+    <g id="petals">
+      <ellipse cy="-13" rx="8.5" ry="13"/>
+      <ellipse cy="-13" rx="8.5" ry="13" transform="rotate(72)"/>
+      <ellipse cy="-13" rx="8.5" ry="13" transform="rotate(144)"/>
+      <ellipse cy="-13" rx="8.5" ry="13" transform="rotate(216)"/>
+      <ellipse cy="-13" rx="8.5" ry="13" transform="rotate(288)"/>
+      <circle r="8" fill="#ffbd24" stroke="#f0a321" stroke-width="2"/>
+      <ellipse cx="-2" cy="-3" rx="3.5" ry="2" fill="#ffea78"/>
+    </g>
+    <g id="flower">
+      <path d="M3 70Q8 48 0 14" fill="none" stroke="#62a53f" stroke-width="6"/>
+      <path d="M6 63Q-22 63-26 33Q-1 37 6 63Q8 34 32 31Q27 60 6 63" fill="#5fb847"/>
+      <use href="#petals"/>
+    </g>
+    <g id="leaves">
+      <path d="M0 0Q-59-1-68-50Q-17-52 0 0Q-8-38 16-79Q34-42 11 0Q33-49 75-42Q58-1 0 0" fill="#64bc49"/>
+      <path d="M-3 3Q-46-12-51-34Q-18-27-3 3Q21-28 51-27Q41-3-3 3" fill="#9fdf42"/>
+    </g>
+  </defs>
+  <use href="#leaves" transform="translate(34 112) scale(1.4)"/>
+  <use href="#leaves" transform="translate(142 138) scale(1.35)"/>
+  <use href="#leaves" transform="translate(255 150)"/>
+  <use href="#flower" fill="#ff98a8" transform="translate(40 46) rotate(-14)"/>
+  <use href="#flower" fill="#fffef4" transform="translate(119 58) rotate(13) scale(1.24)"/>
+  <use href="#flower" fill="#ffdf42" transform="translate(213 75) rotate(15) scale(.94)"/>
+  <use href="#flower" fill="#fffdf0" transform="translate(277 105) rotate(-5) scale(.65)"/>
+  <use href="#flower" fill="#ff98a2" transform="translate(342 54) rotate(12) scale(.62)"/>
+  <use href="#flower" fill="#fffdef" transform="translate(387 78) rotate(-12) scale(.46)"/>
+  <use href="#leaves" transform="translate(74 162) scale(.96)"/>
+  <use href="#petals" fill="#ff9f93" transform="translate(157 115) scale(1.20)"/>
+  <use href="#petals" fill="#ffe855" transform="translate(65 113) scale(.7)"/>
+</svg>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#99e4fa">
+  <title>IndyPet</title>
+  <link rel="icon" href="artwork/strawberry.svg">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main id="picnic">
+    <div class="farm" aria-hidden="true">
+      <div class="clouds"></div>
+      <img class="hills" src="artwork/meadow.svg" alt="">
+      <img class="barn" src="artwork/barn.svg" alt="">
+      <img class="tree" src="artwork/tree.svg" alt="">
+      <img class="flowers left" src="artwork/flowers.svg" alt="">
+      <img class="flowers right" src="artwork/flowers.svg" alt="">
+      <img class="butterfly" src="artwork/butterfly.svg" alt="">
+    </div>
+
+    <header>
+      <img class="logo" src="artwork/logo.svg" alt="IndyPet">
+      <button id="sound" aria-label="Sound" aria-pressed="true">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M6 14h5L21 6Q23 5 23 8V32Q23 35 21 34L11 26H6Q3 26 3 23V17Q3 14 6 14Z"/>
+          <path class="waves" d="M29 14Q34 20 29 26M34 9Q43 20 34 31"/>
+          <path class="cross" d="M29 15l9 10m0-10-9 10"/>
+        </svg>
+      </button>
+      <button id="expand" aria-label="Full screen" aria-pressed="false" hidden>
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path class="out" d="M5 15V8Q5 5 8 5h7M25 5h7q3 0 3 3v7M35 25v7q0 3-3 3h-7M15 35H8q-3 0-3-3v-7"/>
+          <path class="in" d="M15 5v7q0 3-3 3H5M35 15h-7q-3 0-3-3V5M25 35v-7q0-3 3-3h7M5 25h7q3 0 3 3v7"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="friend">
+      <div class="shadow"></div>
+      <button id="chick" aria-label="Pet Pip the chicken">
+        <svg id="pip" viewBox="0 0 520 520" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
+          <defs>
+            <radialGradient id="down" cx=".44" cy=".23" r=".8">
+              <stop stop-color="#fff9a0"/><stop offset=".47" stop-color="#ffe957"/>
+              <stop offset=".78" stop-color="#ffd23c"/><stop offset="1" stop-color="#f5a328"/>
+            </radialGradient>
+            <radialGradient id="wing" cx=".27" cy=".17" r=".84">
+              <stop stop-color="#fff176"/><stop offset=".69" stop-color="#ffd435"/><stop offset="1" stop-color="#ffb323"/>
+            </radialGradient>
+            <radialGradient id="comb" cx=".4" cy=".14" r=".85">
+              <stop stop-color="#ff9b80"/><stop offset=".54" stop-color="#ff5e53"/><stop offset="1" stop-color="#eb3841"/>
+            </radialGradient>
+            <linearGradient id="toes" x2=".2" y2="1">
+              <stop stop-color="#ffbd36"/><stop offset=".55" stop-color="#ff9630"/><stop offset="1" stop-color="#ff7822"/>
+            </linearGradient>
+            <linearGradient id="belly" x2="0" y2="1">
+              <stop stop-color="#fffbd1"/><stop offset="1" stop-color="#ffe798"/>
+            </linearGradient>
+            <radialGradient id="blush">
+              <stop stop-color="#ff8c73"/><stop offset=".65" stop-color="#ff9672"/><stop offset="1" stop-color="#ffad62" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="eye" x2=".08" y2="1">
+              <stop stop-color="#492529"/><stop offset=".6" stop-color="#492929"/><stop offset="1" stop-color="#854124"/>
+            </linearGradient>
+            <linearGradient id="bill" x2="0" y2="1">
+              <stop stop-color="#ffbd39"/><stop offset="1" stop-color="#ff8526"/>
+            </linearGradient>
+            <g id="foot">
+              <path fill="url(#toes)" stroke="#9f491e" stroke-width="7" d="M156 436Q145 440 137 455C105 456 99 481 124 483C122 504 145 505 156 492C163 510 191 502 194 478Q203 435 178 435Z"/>
+              <path d="M125 483l7-6m25 14 3-8" stroke="#c25c14" stroke-width="5"/>
+              <path d="M123 468l8-4m6 21 6-7" stroke="#ffd364" stroke-width="6"/>
+            </g>
+            <g id="feathers">
+              <path fill="url(#wing)" stroke="#ac551d" stroke-width="7" d="M105 284Q67 277 37 320C10 358 27 375 45 366C45 394 68 389 80 372Q89 382 105 365Z"/>
+              <path d="M45 364q2-11 11-23M80 371l6-14" stroke="#d78a1c" stroke-width="5"/>
+              <path d="M43 327q14-22 32-25" stroke="#fff496" stroke-width="8"/>
+            </g>
+            <g id="cheek">
+              <ellipse cx="123" cy="289" rx="57" ry="36" fill="url(#blush)"/>
+              <path d="M104 289l5-8m9 12 7-10m8 11 6-9" stroke="#ffceb0" stroke-width="5.5"/>
+            </g>
+            <g id="strawberry-mark">
+              <path fill="#ff4c68" stroke="#ef445a" stroke-width="3" d="M0 23C-50-6-17-35 0-13C17-35 50-6 0 23Z"/>
+              <path stroke="#ffdfce" stroke-width="5" d="M-16-6q1-5 6-5"/>
+            </g>
+            <g id="corn-mark">
+              <path fill="#fffb88" stroke="#ed9524" stroke-width="3.5" d="M0-26L9-10L26-7L14 6L17 23L0 15L-17 23L-14 6L-26-7L-9-10Z"/>
+              <path stroke="#fff" stroke-width="5" d="M-9-2l6-1"/>
+            </g>
+            <g id="blueberries-mark" fill="#8884ed">
+              <path d="M-30 4Q-34-13-19-12Q-12-29 6-16Q27-19 25 0Q36 15 14 16Q5 31-11 16Q-28 21-30 4"/>
+              <circle cx="38" cy="10" r="5"/><circle cx="30" cy="24" r="3"/>
+              <path d="M-14 3l4-7m6 10 5-9" stroke="#dcd9ff" stroke-width="5"/>
+            </g>
+            <g id="watermelon-mark">
+              <path fill="#f95561" d="M-32-8H32A32 32 0 0 1-32-8"/>
+              <path stroke="#b9f36d" stroke-width="7" d="M-30-6A30 30 0 0 0 30-6"/>
+              <path stroke="#548f38" stroke-width="4" d="M-33-6A33 33 0 0 0 33-6"/>
+              <path stroke="#7f3533" stroke-width="4" d="M-13 0l-1 3M0 4v3M13 0l1 3"/>
+            </g>
+            <g id="pupil">
+              <ellipse rx="30.5" ry="36" cy="2" fill="#ffc133"/>
+              <ellipse rx="29" ry="35" stroke="#43241c" stroke-width="4" fill="url(#eye)"/>
+              <path stroke="#b46b3d" stroke-width="4.5" d="M-13 23q13 10 26-2"/>
+              <circle cx="-10" cy="-13" r="11.4" fill="white"/>
+              <circle cx="12" cy="6" r="5.5" fill="white"/>
+            </g>
+          </defs>
+          <g class="feet">
+            <use href="#foot"/>
+            <use href="#foot" transform="translate(520 0) scale(-1 1)"/>
+          </g>
+          <g class="body">
+            <g class="flap"><use href="#feathers"/></g>
+            <g transform="translate(520 0) scale(-1 1)">
+              <g class="flap"><use href="#feathers"/></g>
+            </g>
+            <g class="comb">
+              <path fill="url(#comb)" stroke="#a43c29" stroke-width="7" d="M216 111C167 91 163 44 194 39Q210 36 226 57C212-4 288-7 278 59C315 9 358 68 298 104Z"/>
+              <path d="M240 39q2-14 15-15m44 35q8-5 13 2M192 55l4-1" stroke="#ffc0a2" stroke-width="8"/>
+            </g>
+            <g class="plumage">
+              <path fill="url(#down)" stroke="#ab551e" stroke-width="7" d="M260 82C369 82 440 155 447 248C451 295 475 320 448 379C416 450 338 470 260 470C182 470 104 450 72 379C45 320 69 295 73 248C80 155 151 82 260 82Z"/>
+              <path fill="#ffef7b" d="M82 262C85 176 149 93 254 91C324 88 385 122 414 171C340 86 153 63 82 262Z"/>
+              <path stroke="#fffbb5" stroke-width="13" d="M130 161q30-35 74-46"/>
+              <path stroke="#fffbb5" stroke-width="11" d="M116 181l1-2"/>
+            </g>
+            <path class="tummy" fill="url(#belly)" d="M126 412C130 384 163 358 201 357Q210 337 246 342Q274 319 300 350Q321 343 340 364Q384 374 394 412Q355 455 260 455C199 455 153 439 126 412Z"/>
+            <path d="M237 380q7 11 15 0m24 0q6 11 14 0m-36 22q7 11 15 0" stroke="#fada78" stroke-width="5"/>
+            <g class="face">
+              <use href="#cheek"/>
+              <use href="#cheek" transform="translate(520 0) scale(-1 1)"/>
+              <g id="marks">
+                <use transform="translate(123 289) rotate(-10)"/>
+                <use transform="translate(397 289) scale(-1 1) rotate(-10)"/>
+              </g>
+              <g class="eyes">
+                <use href="#pupil" x="160" y="239"/>
+                <use href="#pupil" x="360" y="239"/>
+              </g>
+              <path class="happy-eyes" d="M136 246q24-36 48 0M336 246q24-36 48 0" stroke="#542921" stroke-width="12"/>
+              <g class="beak">
+                <g class="jaw">
+                  <path fill="#ff8c24" stroke="#9b431b" stroke-width="6" d="M218 267Q226 310 260 310Q294 310 302 267Z"/>
+                  <path fill="#80302a" d="M224 267Q232 302 260 302Q288 302 296 267Z"/>
+                  <path fill="#ff7872" d="M239 292Q258 276 281 292Q261 312 239 292Z"/>
+                </g>
+                <path fill="url(#bill)" stroke="#9d4219" stroke-width="6" d="M219 257Q259 222 301 257C316 270 295 277 284 275Q260 271 236 275C224 277 204 271 219 257Z"/>
+                <path stroke="#ffe382" stroke-width="6" d="M236 255l12-5"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </button>
+      <button id="wish" aria-label="Feed Pip a strawberry">
+        <svg viewBox="0 0 200 200" fill="#fffef8" aria-hidden="true">
+          <g stroke="#b16c39" stroke-width="4.5">
+            <circle cx="17" cy="183" r="8"/>
+            <circle cx="43" cy="162" r="13"/>
+            <path d="M52 134C6 136-4 79 33 64C27 36 55 16 80 23C95-4 143 1 150 31C179 29 199 55 186 82C209 115 177 147 150 141C137 163 100 168 82 149Q62 154 52 134Z"/>
+          </g>
+          <path fill="#ffcb32" d="M44 75Q47 89 56 90Q46 93 44 105Q41 93 32 90Q42 88 44 75M159 44Q161 55 169 57Q161 59 159 69Q157 59 149 57Q158 55 159 44"/>
+        </svg>
+        <img src="artwork/strawberry.svg" alt="">
+      </button>
+    </div>
+
+    <div class="table">
+      <div class="snacks">
+        <button data-snack="strawberry" aria-label="Feed Pip a strawberry"><img src="artwork/strawberry.svg" alt=""></button>
+        <button data-snack="corn" aria-label="Feed Pip corn"><img src="artwork/corn.svg" alt=""></button>
+        <button data-snack="blueberries" aria-label="Feed Pip blueberries"><img src="artwork/blueberries.svg" alt=""></button>
+        <button data-snack="watermelon" aria-label="Feed Pip watermelon"><img src="artwork/watermelon.svg" alt=""></button>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="far" x2="0" y2="1">
+      <stop stop-color="#7fd9b1"/><stop offset="1" stop-color="#b7eaa3"/>
+    </linearGradient>
+    <linearGradient id="hill" x2=".04" y2=".88">
+      <stop stop-color="#caef7c"/><stop offset="1" stop-color="#80cd72"/>
+    </linearGradient>
+    <linearGradient id="grass" x2="0" y2="1">
+      <stop stop-color="#91d867"/><stop offset=".66" stop-color="#d8f481"/><stop offset="1" stop-color="#97d953"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="1" y2="0">
+      <stop stop-color="#fffde4"/><stop offset=".78" stop-color="#fffad7"/><stop offset=".8" stop-color="#f4ddb1"/>
+    </linearGradient>
+    <g id="fence">
+      <path d="M0 528L700 586M0 593L700 629" fill="none" stroke="#c19f56" stroke-width="30"/>
+      <path d="M0 525L700 583M0 590L700 626" fill="none" stroke="#fff8d6" stroke-width="24"/>
+      <path d="M0 518L700 576M0 583L700 619" fill="none" stroke="white" stroke-width="5"/>
+      <use href="#post" x="74" y="478"/>
+      <use href="#post" x="234" y="493"/>
+      <use href="#post" x="379" y="506"/>
+      <use href="#post" x="506" y="518"/>
+      <use href="#post" x="626" y="527"/>
+    </g>
+    <g id="post">
+      <path fill="url(#wood)" stroke="#d3ae68" stroke-width="3.5" d="M-19 161V22Q-19 16-4 2Q0-2 5 2Q19 16 19 22V161Z"/>
+      <circle r="4" cy="49" fill="#d7b273"/>
+      <circle r="4" cy="105" fill="#d7b273"/>
+    </g>
+    <g id="cypress">
+      <path d="M0-48V0" stroke="#96b060" stroke-width="8"/>
+      <path d="M0-23C-46-23-20-126-2-126C21-126 43-23 0-23" fill="#6cc495"/>
+      <path d="M-2-118Q-9-97-7-42C-29-40-16-113-2-118" fill="#9be39a"/>
+    </g>
+    <path id="tuft" d="M-18 1L-24-8Q-24-13-17-10L-6-4Q-3-27 3-20L8-5Q29-18 23-9L18 0Z"/>
+    <g id="dabs" fill="#fbffaf">
+      <ellipse rx="8" ry="4"/><ellipse cx="18" cy="-5" rx="6" ry="3"/><ellipse cx="39" cy="4" rx="4" ry="3"/>
+    </g>
+  </defs>
+  <path fill="#c3e9cb" d="M0 344Q151 266 343 394Q448 293 641 407Q781 313 981 396Q1210 247 1600 383V650H0"/>
+  <path fill="url(#far)" d="M0 378Q242 261 593 449Q802 371 1022 432Q1336 257 1600 385V650H0"/>
+  <path fill="url(#hill)" d="M0 461Q235 373 634 457Q870 514 1154 421Q1324 357 1600 379V660H0"/>
+  <path fill="#bfe87c" d="M749 490Q1327 305 1610 425V554Z"/>
+  <path fill="#eefca4" opacity=".65" d="M929 463Q1262 384 1517 417Q1263 403 943 475"/>
+  <use href="#cypress" transform="translate(1091 469) scale(.68)"/>
+  <use href="#cypress" transform="translate(1127 472) scale(.91)"/>
+  <use href="#cypress" transform="translate(1183 457) scale(.56)"/>
+  <use href="#cypress" transform="translate(440 465) scale(.55)"/>
+  <use href="#cypress" transform="translate(473 465) scale(.75)"/>
+  <path fill="#8fd16d" d="M0 459Q285 378 582 497T1110 482Q1358 391 1600 438V660H0"/>
+  <path fill="url(#hill)" d="M0 444Q320 379 604 492Q936 597 1218 482Q1461 406 1600 452V660H0"/>
+  <path fill="#6ac47e" d="M0 560Q33 509 94 520T171 530Q207 493 295 521Q333 480 400 513C450 478 483 499 504 523Q530 506 552 533Q651 498 724 550L906 552Q960 501 1033 535Q1078 476 1148 509Q1162 485 1204 493Q1222 471 1285 489Q1363 451 1454 510L1600 490V681H0"/>
+  <use href="#fence"/>
+  <use href="#fence" transform="translate(1600 0) scale(-1 1)"/>
+  <path fill="url(#grass)" d="M0 608C311 538 403 606 720 609C1110 614 1364 509 1600 603V800H0Z"/>
+  <path fill="#def984" d="M142 648Q434 579 813 633Q493 608 142 648M1186 621Q1448 544 1600 613Q1440 572 1186 621"/>
+  <g fill="#68c04b">
+    <use href="#tuft" x="370" y="609"/><use href="#tuft" x="513" y="638"/><use href="#tuft" x="213" y="672"/>
+    <use href="#tuft" x="470" y="729"/><use href="#tuft" x="613" y="683"/><use href="#tuft" x="1117" y="662"/>
+    <use href="#tuft" x="1190" y="602"/><use href="#tuft" x="1345" y="646"/><use href="#tuft" x="1052" y="727"/>
+  </g>
+  <g fill="#a2d951">
+    <ellipse cx="512" cy="666" rx="22" ry="6"/><ellipse cx="418" cy="692" rx="14" ry="4"/>
+    <ellipse cx="1180" cy="707" rx="27" ry="6"/><ellipse cx="1064" cy="644" rx="17" ry="5"/>
+  </g>
+  <use href="#dabs" x="429" y="630"/><use href="#dabs" x="554" y="703"/><use href="#dabs" x="1152" y="674"/>
+  <use href="#dabs" x="1225" y="615"/><use href="#dabs" x="220" y="628"/>
+</svg>

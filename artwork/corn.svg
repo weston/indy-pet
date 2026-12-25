@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160">
+  <defs>
+    <linearGradient id="cob" x2="1" y2=".2">
+      <stop stop-color="#ffba17"/><stop offset=".35" stop-color="#fff36d"/><stop offset=".74" stop-color="#ffd524"/><stop offset="1" stop-color="#f7a314"/>
+    </linearGradient>
+    <linearGradient id="leaf" x2=".8" y2=".25">
+      <stop stop-color="#58aa36"/><stop offset=".5" stop-color="#a0df40"/><stop offset="1" stop-color="#c3ed53"/>
+    </linearGradient>
+    <path id="row" d="M55 54Q56 43 68 46Q76 39 87 44Q97 38 108 44Q118 42 123 49"/>
+  </defs>
+  <g transform="rotate(37 90 80)" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="url(#cob)" stroke="#ac6422" stroke-width="5" d="M54 120Q43 119 47 104Q41 95 46 85Q41 77 47 68Q43 59 51 51Q48 41 55 34Q54 23 63 19Q65 9 76 9Q84 2 94 7Q108 5 113 18Q123 20 123 34Q132 40 130 49Q138 55 134 67Q141 78 135 86Q141 99 133 106Q132 118 125 121L91 140Z"/>
+    <g fill="none" stroke="#ee9410" stroke-width="3.8" opacity=".8">
+      <use href="#row" transform="translate(20 -19) scale(.77 .95)"/>
+      <use href="#row" transform="translate(8 -13) scale(.91 1)"/>
+      <use href="#row"/>
+      <use href="#row" transform="translate(-11 16) scale(1.12 1)"/>
+      <use href="#row" transform="translate(-16 34) scale(1.18 1)"/>
+      <use href="#row" transform="translate(-16 54) scale(1.18 1)"/>
+      <path d="M68 19Q63 26 69 31Q64 36 68 46Q61 52 66 62Q61 72 64 79M86 12Q83 17 87 23Q81 28 86 32Q82 39 87 44Q80 52 86 60Q80 70 86 78Q81 86 85 97Q82 102 84 108M104 15Q100 19 103 23Q101 29 106 32Q104 39 108 44Q106 50 110 60Q106 69 111 78Q108 85 110 95M119 34Q118 44 123 49Q121 57 126 64L128 73"/>
+    </g>
+    <path d="M74 24l3-1M72 37l5-2M71 52l5-2M70 69l5-3M94 50h5M93 86l6-1" stroke="#ffffb2" stroke-width="6"/>
+    <g stroke="#478031" stroke-width="4.5">
+      <path d="M72 132L76 151Q89 159 100 150L102 131" fill="#d5e965"/>
+      <path d="M83 138Q66 75 155 57Q145 70 145 99Q142 149 83 138Z" fill="url(#leaf)"/>
+      <path d="M108 136C102 95 69 93 50 84Q34 75 27 60C17 108 44 155 108 136Z" fill="url(#leaf)"/>
+    </g>
+    <path d="M88 129Q49 120 38 90Q58 113 88 129M104 115Q111 95 138 77Q122 101 104 115" fill="#42923f"/>
+    <path d="M50 93Q62 97 69 102M120 81l10-6" stroke="#e5ff96" stroke-width="5" fill="none"/>
+  </g>
+</svg>
