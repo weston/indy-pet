@@ -64,9 +64,35 @@ if (document.fullscreenEnabled) {
   };
 }
 
+// iPhones can zoom the page on a double tap or with two fingers. Block that.
+document.addEventListener('gesturestart', event => event.preventDefault());
+document.addEventListener('dblclick', event => event.preventDefault());
+document.addEventListener('touchstart', event => {
+  if (event.touches.length > 1) event.preventDefault();
+}, {passive: false});
+
+// If the page is zoomed anyway, shrink the game so that it still fits the screen exactly.
+const view = window.visualViewport;
+function fitScreen() {
+  picnic.style.transform = view.scale > 1.01
+    ? `translate(${view.offsetLeft}px,${view.offsetTop}px) scale(${1 / view.scale})` : '';
+}
+if (view) {
+  view.addEventListener('resize', fitScreen);
+  view.addEventListener('scroll', fitScreen);
+  fitScreen();
+}
+
+// Screen position to position in the game. They differ only when the page is zoomed.
+function toGame(x, y) {
+  const rect = picnic.getBoundingClientRect();
+  const zoom = picnic.offsetWidth / rect.width;
+  return {x: (x - rect.left) * zoom, y: (y - rect.top) * zoom};
+}
+
 function center(element) {
   const rect = element.getBoundingClientRect();
-  return {x: rect.left + rect.width / 2, y: rect.top + rect.height / 2};
+  return toGame(rect.left + rect.width / 2, rect.top + rect.height / 2);
 }
 
 function burst(origin, kind, count, distance, color) {
@@ -389,7 +415,7 @@ for (const button of snacks) {
 
   button.onpointermove = event => {
     if (eating || carrying?.pointerId !== event.pointerId) return;
-    const {clientX: x, clientY: y} = event;
+    const {x, y} = toGame(event.clientX, event.clientY);
     carrying.bite.style.left = x + 'px';
     carrying.bite.style.top = y + 'px';
     const tilt = (x / picnic.clientWidth - .5) * 19;
