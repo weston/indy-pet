@@ -140,6 +140,7 @@ header svg { fill: none; stroke-width: 5; stroke-linecap: round; stroke: current
 .happy-eyes, #marks { opacity: 0; }
 #wish {
   position: absolute;
+  pointer-events: none;
   width: calc(var(--size) * .34);
   left: 85%;
   --offset: 0%;
@@ -310,7 +311,6 @@ header svg { fill: none; stroke-width: 5; stroke-linecap: round; stroke: current
 .snacks button:active img { transform: scale(.9); }
 @media (hover: hover) {
   .snacks button:hover img { transform: translateY(-6%) rotate(-5deg); }
-  #wish:hover { scale: 1.07; }
 }
 .waiting .jaw { transform: scaleY(1.55); }
 .waiting .flap { animation: wave .32s ease-in-out infinite alternate; }
@@ -629,7 +629,7 @@ header svg { fill: none; stroke-width: 5; stroke-linecap: round; stroke: current
           </g>
         </svg>
       </button>
-      <button id="wish">
+      <div id="wish" role="img">
         <svg viewBox="0 0 200 200" fill="#fffef8" aria-hidden="true">
           <g stroke="#b16c39" stroke-width="4.5">
             <circle cx="17" cy="183" r="8"/>
@@ -639,7 +639,7 @@ header svg { fill: none; stroke-width: 5; stroke-linecap: round; stroke: current
           <path fill="#ffcb32" d="M44 75Q47 89 56 90Q46 93 44 105Q41 93 32 90Q42 88 44 75M159 44Q161 55 169 57Q161 59 159 69Q157 59 149 57Q158 55 159 44"/>
         </svg>
         <img alt="">
-      </button>
+      </div>
     </div>
 
     <div class="nest">
@@ -1092,8 +1092,6 @@ for (const button of snacks) {
     }
   };
 }
-
-wish.onclick = () => snacks.find(button => button.dataset.snack === state.wanted).click();
 
 render();
 </script>

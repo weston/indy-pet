@@ -412,6 +412,4 @@ for (const button of snacks) {
   };
 }
 
-wish.onclick = () => snacks.find(button => button.dataset.snack === state.wanted).click();
-
 render();
