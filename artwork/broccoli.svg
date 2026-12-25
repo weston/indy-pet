@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="stalk" x2="1" y2=".3"><stop stop-color="#d9f29a"/><stop offset="1" stop-color="#93c94f"/></linearGradient>
+    <radialGradient id="head" cx=".36" cy=".24" r=".9"><stop stop-color="#a9e86a"/><stop offset=".5" stop-color="#5fbb48"/><stop offset="1" stop-color="#35893a"/></radialGradient>
+  </defs>
+  <path fill="url(#stalk)" stroke="#5a8a35" stroke-width="5" d="M50 82Q72 96 72 120V144Q90 156 108 144V120Q108 96 130 82Z"/>
+  <path d="M84 112v24" fill="none" stroke="#f3ffd0" stroke-width="6"/>
+  <path fill="url(#head)" stroke="#2f6f33" stroke-width="5" d="M42 96C10 98 6 62 30 54C28 28 58 18 70 30C80 4 118 6 120 32C146 24 164 48 150 64C172 82 150 106 128 96C116 110 98 106 92 96C78 110 54 110 42 96Z"/>
+  <path d="M34 72q8-12 20-6M72 48q10-12 22-3M112 66q10-10 20-2M76 80q8-8 18-2" fill="none" stroke="#c9f58a" stroke-width="6"/>
+</svg>

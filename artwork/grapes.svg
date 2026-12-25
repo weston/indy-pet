@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <radialGradient id="purple" cx=".34" cy=".26" r=".84"><stop stop-color="#e3b8ff"/><stop offset=".5" stop-color="#a868e0"/><stop offset="1" stop-color="#7240b4"/></radialGradient>
+    <linearGradient id="leaf" x2=".25" y2="1"><stop stop-color="#c5ef57"/><stop offset=".56" stop-color="#7bce43"/><stop offset="1" stop-color="#43a337"/></linearGradient>
+    <g id="grape"><circle r="21" fill="url(#purple)" stroke="#55308a" stroke-width="4.5"/><path d="M-11-5Q-9-11-4-12" fill="none" stroke="#f6e6ff" stroke-width="6"/></g>
+  </defs>
+  <path d="M90 34Q88 16 100 6" fill="none" stroke="#7a5a2e" stroke-width="7"/>
+  <use href="#grape" x="90" y="134"/>
+  <use href="#grape" x="70" y="106"/><use href="#grape" x="110" y="106"/>
+  <use href="#grape" x="48" y="77"/><use href="#grape" x="132" y="77"/><use href="#grape" x="90" y="78"/>
+  <use href="#grape" x="68" y="50"/><use href="#grape" x="112" y="50"/>
+  <path fill="url(#leaf)" stroke="#427831" stroke-width="4.5" d="M92 34Q104 6 124 14Q142 4 152 22Q160 40 138 46Q116 54 92 34Z"/>
+  <path d="M108 30Q124 22 138 26" fill="none" stroke="#e5ff89" stroke-width="4"/>
+</svg>

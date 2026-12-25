@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <radialGradient id="red" cx=".34" cy=".24" r=".84"><stop stop-color="#ff9c93"/><stop offset=".45" stop-color="#f5485c"/><stop offset="1" stop-color="#c41f42"/></radialGradient>
+    <linearGradient id="leaf" x2=".25" y2="1"><stop stop-color="#c5ef57"/><stop offset=".56" stop-color="#7bce43"/><stop offset="1" stop-color="#43a337"/></linearGradient>
+    <g id="cherry"><path fill="url(#red)" stroke="#8f2136" stroke-width="5" d="M0-30C18-42 40-28 38 0C36 26 18 38 0 38C-18 38-36 26-38 0C-40-28-18-42 0-30Z"/><path d="M-22-6Q-20-18-10-21" fill="none" stroke="#ffe1dc" stroke-width="8"/></g>
+  </defs>
+  <path d="M54 78Q62 34 106 18M126 84Q126 44 106 18" fill="none" stroke="#5f8a35" stroke-width="6"/>
+  <path fill="url(#leaf)" stroke="#427831" stroke-width="4.5" d="M104 20Q132-6 166 20Q140 48 104 20Z"/>
+  <path d="M118 20Q134 14 150 20" fill="none" stroke="#e5ff89" stroke-width="4"/>
+  <use href="#cherry" x="52" y="106"/><use href="#cherry" x="128" y="112"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="gold" x2=".8" y2="1"><stop stop-color="#ffe873"/><stop offset=".55" stop-color="#ffc233"/><stop offset="1" stop-color="#ee8d20"/></linearGradient>
+    <linearGradient id="leaf" x2=".25" y2="1"><stop stop-color="#c5ef57"/><stop offset=".56" stop-color="#7bce43"/><stop offset="1" stop-color="#43a337"/></linearGradient>
+    <clipPath id="fruit"><ellipse cx="90" cy="104" rx="42" ry="50"/></clipPath>
+  </defs>
+  <g fill="url(#leaf)" stroke="#427831" stroke-width="4.5">
+    <path d="M84 62Q42 54 34 24Q66 24 84 50Z"/><path d="M96 62Q138 54 146 24Q114 24 96 50Z"/>
+    <path d="M82 62Q56 34 62 6Q86 20 92 54Z"/><path d="M98 62Q124 34 118 6Q94 20 88 54Z"/><path d="M76 64Q76 22 90 0Q104 22 104 64Z"/>
+  </g>
+  <ellipse cx="90" cy="104" rx="42" ry="50" fill="url(#gold)" stroke="#a5601a" stroke-width="5"/>
+  <path clip-path="url(#fruit)" d="M30 90L110 170M42 62L142 162M70 50L150 130M150 90L70 170M138 62L38 162M110 50L30 130" fill="none" stroke="#dd8a1c" stroke-width="4.5"/>
+  <path d="M60 92Q62 76 72 68" fill="none" stroke="#fffbd0" stroke-width="7"/>
+</svg>

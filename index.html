@@ -7,6 +7,18 @@
   <title>IndyPet</title>
   <link rel="icon" href="artwork/strawberry.svg">
   <link rel="stylesheet" href="game.css">
+  <style>
+    /* Keep url(#...) fills in this file: Safari can look for the id in an external stylesheet instead. */
+    .shell { fill: var(--shell, url(#egg-cream)); }
+    .down { fill: var(--down, url(#down)); }
+    .wing { fill: var(--wing, url(#wing)); }
+    .tummy { fill: var(--belly, url(#belly)); }
+    .toes { fill: var(--toes, url(#toes)); }
+    [data-pet="duck"] {
+      --shell: url(#egg-blue); --down: url(#duck-down); --wing: url(#duck-wing);
+      --belly: url(#duck-belly); --toes: url(#duck-bill);
+    }
+  </style>
   <script defer src="game.js"></script>
 </head>
 <body>
@@ -23,6 +35,14 @@
 
     <header>
       <img class="logo" src="artwork/logo.svg" alt="IndyPet">
+      <div class="growth">
+        <div class="row">
+          <span id="stage-name"></span>
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <button id="restart">New egg</button>
+        </div>
+        <div class="bar" role="progressbar" aria-label="Growth" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div></div>
+      </div>
       <button id="sound" aria-label="Sound" aria-pressed="true">
         <svg viewBox="0 0 40 40" aria-hidden="true">
           <path fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M6 14h5L21 6Q23 5 23 8V32Q23 35 21 34L11 26H6Q3 26 3 23V17Q3 14 6 14Z"/>
@@ -40,7 +60,7 @@
 
     <div class="friend">
       <div class="shadow"></div>
-      <button id="chick" aria-label="Pet Pip the chicken">
+      <button id="chick" aria-label="Pet">
         <svg id="pip" viewBox="0 0 520 520" aria-hidden="true" fill="none" stroke-linejoin="round" stroke-linecap="round">
           <defs>
             <radialGradient id="down" cx=".44" cy=".23" r=".8">
@@ -68,15 +88,64 @@
             <linearGradient id="bill" x2="0" y2="1">
               <stop stop-color="#ffbd39"/><stop offset="1" stop-color="#ff8526"/>
             </linearGradient>
+            <radialGradient id="duck-down" cx=".44" cy=".23" r=".8">
+              <stop style="stop-color: var(--light)"/><stop offset=".55" style="stop-color: var(--main)"/><stop offset="1" style="stop-color: var(--shade)"/>
+            </radialGradient>
+            <radialGradient id="duck-wing" cx=".27" cy=".17" r=".84">
+              <stop style="stop-color: var(--light)"/><stop offset=".6" style="stop-color: var(--main)"/><stop offset="1" style="stop-color: var(--shade)"/>
+            </radialGradient>
+            <linearGradient id="duck-belly" x2="0" y2="1">
+              <stop stop-color="#fff"/><stop offset="1" style="stop-color: var(--light)"/>
+            </linearGradient>
+            <linearGradient id="duck-bill" x2="0" y2="1">
+              <stop style="stop-color: var(--bill-light)"/><stop offset="1" style="stop-color: var(--bill)"/>
+            </linearGradient>
+            <clipPath id="plumage-shape"><path d="M260 82C369 82 440 155 447 248C451 295 475 320 448 379C416 450 338 470 260 470C182 470 104 450 72 379C45 320 69 295 73 248C80 155 151 82 260 82Z"/></clipPath>
+            <g id="picture-mark"><image x="-36" y="-32" width="72" height="64"/></g>
+            <linearGradient id="egg-cream" x2=".3" y2="1">
+              <stop stop-color="#fffdf4"/><stop offset=".55" stop-color="#fff1d6"/><stop offset="1" stop-color="#f7d3a3"/>
+            </linearGradient>
+            <linearGradient id="egg-blue" x2=".3" y2="1">
+              <stop stop-color="#f6fffc"/><stop offset=".55" stop-color="#d9f4ee"/><stop offset="1" stop-color="#a5d9cf"/>
+            </linearGradient>
+            <clipPath id="above"><path d="M0 0H520V270L470 270L436 296L400 262L364 298L328 262L292 298L256 262L220 298L184 262L148 298L112 266L70 270H0Z"/></clipPath>
+            <clipPath id="below"><path d="M0 520H520V270L470 270L436 296L400 262L364 298L328 262L292 298L256 262L220 298L184 262L148 298L112 266L70 270H0Z"/></clipPath>
+            <g id="egg-shape">
+              <path class="shell" stroke="#ab551e" stroke-width="7" d="M260 92C352 92 410 232 410 332C410 428 344 490 260 490C176 490 110 428 110 332C110 232 168 92 260 92Z"/>
+              <g class="spots">
+                <ellipse cx="205" cy="205" rx="17" ry="13"/><ellipse cx="318" cy="180" rx="12" ry="10"/><ellipse cx="352" cy="325" rx="18" ry="15"/>
+                <ellipse cx="178" cy="365" rx="13" ry="11"/><ellipse cx="288" cy="420" rx="20" ry="13"/><ellipse cx="248" cy="335" rx="9" ry="8"/>
+              </g>
+              <path d="M160 238Q176 168 222 130" stroke="#fff" stroke-width="14"/>
+            </g>
+            <g id="seeds-mark" fill="#5d5868" stroke="#efe9dc" stroke-width="3">
+              <path d="M-22-18Q-8 0-22 16Q-36 0-22-18ZM0-14Q14 4 0 20Q-14 4 0-14ZM22-18Q36 0 22 16Q8 0 22-18Z"/>
+            </g>
+            <path id="worm-mark" stroke="#ff7f96" stroke-width="13" d="M-28 8Q-16-20-4 2T26-8"/>
+            <g id="peas-mark" fill="#8fd55a" stroke="#4f8a35" stroke-width="3">
+              <circle cx="-23" cy="2" r="11"/><circle cx="23" cy="2" r="11"/><circle r="13"/>
+            </g>
+            <g id="apple-mark">
+              <path fill="#ff5a52" stroke="#d8303f" stroke-width="3" d="M0-13C34-30 36 12 14 24Q6 28 0 24Q-6 28-14 24C-36 12-34-30 0-13Z"/>
+              <path fill="#7bce43" d="M1-14Q2-32 20-31Q18-15 1-14Z"/>
+            </g>
+            <g id="pumpkin-mark" fill="#ffa63a" stroke="#dd6d1c" stroke-width="3">
+              <path stroke="#5d9c38" stroke-width="6" d="M0-18l3-9"/>
+              <ellipse cx="-14" cy="3" rx="16" ry="19"/><ellipse cx="14" cy="3" rx="16" ry="19"/><ellipse cy="3" rx="14" ry="22"/>
+            </g>
+            <g id="sunflower-mark">
+              <path stroke="#ffd23c" stroke-width="13" d="M0-22V22M-22 0H22M-15-15L15 15M-15 15L15-15"/>
+              <circle r="12" fill="#8f4f26"/>
+            </g>
             <g id="foot">
-              <path fill="url(#toes)" stroke="#9f491e" stroke-width="7" d="M156 436Q145 440 137 455C105 456 99 481 124 483C122 504 145 505 156 492C163 510 191 502 194 478Q203 435 178 435Z"/>
+              <path class="toes" stroke="#9f491e" stroke-width="7" d="M156 436Q145 440 137 455C105 456 99 481 124 483C122 504 145 505 156 492C163 510 191 502 194 478Q203 435 178 435Z"/>
               <path d="M125 483l7-6m25 14 3-8" stroke="#c25c14" stroke-width="5"/>
               <path d="M123 468l8-4m6 21 6-7" stroke="#ffd364" stroke-width="6"/>
             </g>
             <g id="feathers">
-              <path fill="url(#wing)" stroke="#ac551d" stroke-width="7" d="M105 284Q67 277 37 320C10 358 27 375 45 366C45 394 68 389 80 372Q89 382 105 365Z"/>
+              <path class="wing" stroke="#ac551d" stroke-width="7" d="M105 284Q67 277 37 320C10 358 27 375 45 366C45 394 68 389 80 372Q89 382 105 365Z"/>
               <path d="M45 364q2-11 11-23M80 371l6-14" stroke="#d78a1c" stroke-width="5"/>
-              <path d="M43 327q14-22 32-25" stroke="#fff496" stroke-width="8"/>
+              <path class="shine" d="M43 327q14-22 32-25" stroke-width="8"/>
             </g>
             <g id="cheek">
               <ellipse cx="123" cy="289" rx="57" ry="36" fill="url(#blush)"/>
@@ -118,18 +187,44 @@
             <g transform="translate(520 0) scale(-1 1)">
               <g class="flap"><use href="#feathers"/></g>
             </g>
+            <g class="tail">
+              <path class="wing" stroke="#ac551d" stroke-width="7" d="M150 250C70 235 12 190 14 128C48 124 72 142 88 164C74 124 84 92 112 78C150 108 172 170 176 220Z"/>
+              <path d="M44 154q26 38 62 54M112 112q8 44 30 74" stroke="#d78a1c" stroke-width="5"/>
+            </g>
+            <g class="tuft" stroke="#ab551e" stroke-width="7">
+              <path class="wing" data-tuft="0" d="M236 96C214 62 226 30 258 22C250 40 258 50 270 46C288 30 312 40 310 62C296 58 288 66 292 96Z"/>
+              <path class="wing" data-tuft="1" d="M212 106L200 46L236 68L260 16L286 68L320 46L308 106Z"/>
+              <path class="wing" data-tuft="2" d="M226 104C194 94 200 58 226 60C224 28 258 16 272 36C298 22 324 44 310 66C332 80 320 106 296 104Z"/>
+              <path class="wing" data-tuft="3" d="M256 104C228 86 202 52 212 18C246 28 264 54 266 82C268 48 292 18 324 22C326 60 300 90 276 104Z"/>
+            </g>
             <g class="comb">
               <path fill="url(#comb)" stroke="#a43c29" stroke-width="7" d="M216 111C167 91 163 44 194 39Q210 36 226 57C212-4 288-7 278 59C315 9 358 68 298 104Z"/>
               <path d="M240 39q2-14 15-15m44 35q8-5 13 2M192 55l4-1" stroke="#ffc0a2" stroke-width="8"/>
             </g>
             <g class="plumage">
-              <path fill="url(#down)" stroke="#ab551e" stroke-width="7" d="M260 82C369 82 440 155 447 248C451 295 475 320 448 379C416 450 338 470 260 470C182 470 104 450 72 379C45 320 69 295 73 248C80 155 151 82 260 82Z"/>
-              <path fill="#ffef7b" d="M82 262C85 176 149 93 254 91C324 88 385 122 414 171C340 86 153 63 82 262Z"/>
-              <path stroke="#fffbb5" stroke-width="13" d="M130 161q30-35 74-46"/>
-              <path stroke="#fffbb5" stroke-width="11" d="M116 181l1-2"/>
+              <path class="down" stroke="#ab551e" stroke-width="7" d="M260 82C369 82 440 155 447 248C451 295 475 320 448 379C416 450 338 470 260 470C182 470 104 450 72 379C45 320 69 295 73 248C80 155 151 82 260 82Z"/>
+              <path class="glow" d="M82 262C85 176 149 93 254 91C324 88 385 122 414 171C340 86 153 63 82 262Z"/>
+              <g class="marking" clip-path="url(#plumage-shape)">
+                <path data-marking="1" d="M40 40H480V330Q436 350 412 262Q384 182 312 180Q276 180 260 206Q244 180 208 180Q136 182 108 262Q84 350 40 330Z"/>
+                <path data-marking="2" d="M118 150a26 26 0 1 0 52 0a26 26 0 1 0-52 0M226 118a20 20 0 1 0 40 0a20 20 0 1 0-40 0M306 142a29 29 0 1 0 58 0a29 29 0 1 0-58 0M398 188a18 18 0 1 0 36 0a18 18 0 1 0-36 0M66 346a24 24 0 1 0 48 0a24 24 0 1 0-48 0M410 340a27 27 0 1 0 54 0a27 27 0 1 0-54 0M250 180a13 13 0 1 0 26 0a13 13 0 1 0-26 0"/>
+                <path data-marking="3" d="M247 60H273L266 168H254ZM192 60H222L222 150H210ZM328 60H298L298 150H310ZM40 324L112 332V340L40 352ZM40 370L116 372V380L40 398ZM480 324L408 332V340L480 352ZM480 370L404 372V380L480 398Z"/>
+                <ellipse data-marking="4" cx="362" cy="236" rx="66" ry="74" transform="rotate(12 362 236)"/>
+              </g>
+              <path class="shine" stroke-width="13" d="M130 161q30-35 74-46"/>
+              <path class="shine" stroke-width="11" d="M116 181l1-2"/>
             </g>
-            <path class="tummy" fill="url(#belly)" d="M126 412C130 384 163 358 201 357Q210 337 246 342Q274 319 300 350Q321 343 340 364Q384 374 394 412Q355 455 260 455C199 455 153 439 126 412Z"/>
+            <g class="cap">
+              <path class="shell" stroke="#ab551e" stroke-width="7" d="M150 142C150 62 200 20 260 20C320 20 370 62 370 142L340 118L313 146L287 118L260 146L233 118L207 146L180 118Z"/>
+              <g class="spots"><ellipse cx="312" cy="78" rx="14" ry="11"/><ellipse cx="246" cy="98" rx="9" ry="7"/></g>
+              <path d="M186 88Q200 60 228 48" stroke="#fff" stroke-width="11"/>
+            </g>
+            <path class="tummy" d="M126 412C130 384 163 358 201 357Q210 337 246 342Q274 319 300 350Q321 343 340 364Q384 374 394 412Q355 455 260 455C199 455 153 439 126 412Z"/>
             <path d="M237 380q7 11 15 0m24 0q6 11 14 0m-36 22q7 11 15 0" stroke="#fada78" stroke-width="5"/>
+            <g class="extra" stroke-width="7">
+              <g data-extra="0" transform="translate(362 122) rotate(24)" fill="#ff86ab" stroke="#b23a63"><path d="M0 0C-20-34-62-38-60-4C-60 30-20 28 0 4C20 28 60 30 60-4C62-38 20-34 0 0Z"/><circle cy="1" r="14"/></g>
+              <g data-extra="1" transform="translate(152 128) rotate(-12)" fill="#fffdf5" stroke="#c98a5a" stroke-width="5"><circle r="18" cy="-24" transform="rotate(0)"/><circle r="18" cy="-24" transform="rotate(72)"/><circle r="18" cy="-24" transform="rotate(144)"/><circle r="18" cy="-24" transform="rotate(216)"/><circle r="18" cy="-24" transform="rotate(288)"/><circle r="16" fill="#ffc83a"/></g>
+              <g data-extra="2" transform="translate(260 346) scale(.92)" fill="#62b4f5" stroke="#2c6aa6"><path d="M0 0C-20-34-62-38-60-4C-60 30-20 28 0 4C20 28 60 30 60-4C62-38 20-34 0 0Z"/><circle cy="1" r="14"/></g>
+            </g>
             <g class="face">
               <use href="#cheek"/>
               <use href="#cheek" transform="translate(520 0) scale(-1 1)"/>
@@ -142,20 +237,39 @@
                 <use href="#pupil" x="360" y="239"/>
               </g>
               <path class="happy-eyes" d="M136 246q24-36 48 0M336 246q24-36 48 0" stroke="#542921" stroke-width="12"/>
+              <g class="extra"><g data-extra="3" stroke="#5b3f9e" stroke-width="10">
+                <circle cx="160" cy="239" r="55" fill="#fff" fill-opacity=".2"/><circle cx="360" cy="239" r="55" fill="#fff" fill-opacity=".2"/>
+                <path d="M214 230Q260 208 306 230M106 230L80 218M414 230L440 218"/>
+              </g></g>
+              <path class="wattle" fill="url(#comb)" stroke="#a43c29" stroke-width="6" d="M240 288C224 322 230 350 246 350C256 350 260 340 260 328C260 340 264 350 274 350C290 350 296 322 280 288Z"/>
               <g class="beak">
                 <g class="jaw">
-                  <path fill="#ff8c24" stroke="#9b431b" stroke-width="6" d="M218 267Q226 310 260 310Q294 310 302 267Z"/>
+                  <path class="lip" stroke="#9b431b" stroke-width="6" d="M218 267Q226 310 260 310Q294 310 302 267Z"/>
                   <path fill="#80302a" d="M224 267Q232 302 260 302Q288 302 296 267Z"/>
                   <path fill="#ff7872" d="M239 292Q258 276 281 292Q261 312 239 292Z"/>
                 </g>
+                <g class="pointed">
                 <path fill="url(#bill)" stroke="#9d4219" stroke-width="6" d="M219 257Q259 222 301 257C316 270 295 277 284 275Q260 271 236 275C224 277 204 271 219 257Z"/>
                 <path stroke="#ffe382" stroke-width="6" d="M236 255l12-5"/>
+                </g>
+                <g class="flat">
+                  <path fill="url(#duck-bill)" stroke="#9d4219" stroke-width="6" d="M222 246Q238 230 260 230Q282 230 298 246C314 254 338 262 334 278C330 294 300 286 260 286C220 286 190 294 186 278C182 262 206 254 222 246Z"/>
+                  <path stroke="#b0521f" stroke-width="6" d="M244 249v3M276 249v3"/>
+                  <path stroke="#ffe382" stroke-width="6" d="M206 268l14-6"/>
+                </g>
               </g>
+            </g>
+          </g>
+          <g class="egg">
+            <g class="egg-bottom"><g clip-path="url(#below)"><use href="#egg-shape"/></g></g>
+            <g class="egg-top">
+              <g clip-path="url(#above)"><use href="#egg-shape"/></g>
+              <path class="crack" pathLength="1" d="M122 274L148 298L184 262L220 298L256 262L292 298L328 262L364 298L398 264"/>
             </g>
           </g>
         </svg>
       </button>
-      <button id="wish" aria-label="Feed Pip a strawberry">
+      <button id="wish">
         <svg viewBox="0 0 200 200" fill="#fffef8" aria-hidden="true">
           <g stroke="#b16c39" stroke-width="4.5">
             <circle cx="17" cy="183" r="8"/>
@@ -164,17 +278,44 @@
           </g>
           <path fill="#ffcb32" d="M44 75Q47 89 56 90Q46 93 44 105Q41 93 32 90Q42 88 44 75M159 44Q161 55 169 57Q161 59 159 69Q157 59 149 57Q158 55 159 44"/>
         </svg>
-        <img src="artwork/strawberry.svg" alt="">
+        <img alt="">
       </button>
+    </div>
+
+    <div class="nest">
+      <button data-choose="chicken"><img src="artwork/egg-chicken.svg" alt=""><span>Chicken</span></button>
+      <button data-choose="duck"><img src="artwork/egg-duck.svg" alt=""><span>Duck</span></button>
     </div>
 
     <div class="table">
       <div class="snacks">
-        <button data-snack="strawberry" aria-label="Feed Pip a strawberry"><img src="artwork/strawberry.svg" alt=""></button>
-        <button data-snack="corn" aria-label="Feed Pip corn"><img src="artwork/corn.svg" alt=""></button>
-        <button data-snack="blueberries" aria-label="Feed Pip blueberries"><img src="artwork/blueberries.svg" alt=""></button>
-        <button data-snack="watermelon" aria-label="Feed Pip watermelon"><img src="artwork/watermelon.svg" alt=""></button>
+        <button data-snack><img alt=""></button>
+        <button data-snack><img alt=""></button>
+        <button data-snack><img alt=""></button>
+        <button data-snack><img alt=""></button>
       </div>
+    </div>
+
+    <div class="toast" role="status"></div>
+    <div id="pantry" hidden>
+      <img data-food="seeds" data-label="seeds" data-crumb="#8a8496" src="artwork/seeds.svg" alt="">
+      <img data-food="worm" data-label="a worm" data-crumb="#ff9aab" src="artwork/worm.svg" alt="">
+      <img data-food="peas" data-label="peas" data-crumb="#9ee05c" src="artwork/peas.svg" alt="">
+      <img data-food="blueberries" data-label="blueberries" data-crumb="#8272ef" src="artwork/blueberries.svg" alt="">
+      <img data-food="strawberry" data-label="a strawberry" data-crumb="#ff6174" src="artwork/strawberry.svg" alt="">
+      <img data-food="apple" data-label="an apple" data-crumb="#ff8a72" src="artwork/apple.svg" alt="">
+      <img data-food="corn" data-label="corn" data-crumb="#fff393" src="artwork/corn.svg" alt="">
+      <img data-food="watermelon" data-label="watermelon" data-crumb="#ff9878" src="artwork/watermelon.svg" alt="">
+      <img data-food="pumpkin" data-label="pumpkin" data-crumb="#ffa63a" src="artwork/pumpkin.svg" alt="">
+      <img data-food="sunflower" data-label="a sunflower" data-crumb="#ffdf4e" src="artwork/sunflower.svg" alt="">
+      <img data-food="cherries" data-label="cherries" data-crumb="#f5485c" src="artwork/cherries.svg" alt="">
+      <img data-food="grapes" data-label="grapes" data-crumb="#a868e0" src="artwork/grapes.svg" alt="">
+      <img data-food="carrot" data-label="a carrot" data-crumb="#ff9433" src="artwork/carrot.svg" alt="">
+      <img data-food="banana" data-label="a banana" data-crumb="#ffdf42" src="artwork/banana.svg" alt="">
+      <img data-food="pear" data-label="a pear" data-crumb="#cfe84f" src="artwork/pear.svg" alt="">
+      <img data-food="pineapple" data-label="pineapple" data-crumb="#ffc233" src="artwork/pineapple.svg" alt="">
+      <img data-food="broccoli" data-label="broccoli" data-crumb="#5fbb48" src="artwork/broccoli.svg" alt="">
+      <img data-food="cupcake" data-label="a cupcake" data-crumb="#ffb9d2" src="artwork/cupcake.svg" alt="">
     </div>
   </main>
 </body>

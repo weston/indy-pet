@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160">
+  <defs>
+    <linearGradient id="shell" x2=".3" y2="1">
+      <stop stop-color="#8a8496"/><stop offset=".55" stop-color="#5a5466"/><stop offset="1" stop-color="#433d4c"/>
+    </linearGradient>
+    <g id="seed" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="url(#shell)" stroke="#2f2a36" stroke-width="4.5" d="M0-34C10-26 25-4 21 14C17 32-17 32-21 14C-25-4-10-26 0-34Z"/>
+      <path d="M-4-20Q-14 2-10 18M4-20Q14 2 10 18M0-10V20" stroke="#f3ede0" stroke-width="3.6" fill="none"/>
+    </g>
+  </defs>
+  <ellipse cx="92" cy="136" rx="70" ry="10" fill="#b5703c" opacity=".18"/>
+  <use href="#seed" transform="translate(40 112) rotate(-38)"/>
+  <use href="#seed" transform="translate(91 116) rotate(6)"/>
+  <use href="#seed" transform="translate(141 111) rotate(42)"/>
+  <use href="#seed" transform="translate(66 72) rotate(-16)"/>
+  <use href="#seed" transform="translate(115 71) rotate(20)"/>
+</svg>
